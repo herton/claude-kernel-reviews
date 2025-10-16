@@ -1,0 +1,18 @@
+{
+  "message_id": "20250926032931.27663-1-jstultz@google.com",
+  "message_id_history": ["20250926032931.27663-1-jstultz@google.com"],
+  "friendly_name": "proxy-exec-donor-migration",
+  "title": "Donor Migration for Proxy Execution",
+  "version": "v22",
+  "version_history": ["v22"],
+  "authors": ["John Stultz", "Peter Zijlstra"],
+  "first_tracked": "2025-10-16",
+  "last_updated": "2025-10-16",
+  "status": "under-review",
+  "mbox_files": ["2025-10-16.mbox"],
+  "summary_files": ["2025-10-16-summary.md"],
+  "notes": "v22 of the proxy execution series focusing on donor migration. 6-patch subset introducing cross-CPU migration for blocked mutex waiters. Active discussion with Peter Zijlstra reviewing implementation details.",
+  "version_notes": {
+    "v22": "Initial tracking. 6-patch subset implementing cross-CPU donor migration for proxy execution. Active review from Peter Zijlstra with minor API/comment refinements suggested."
+  }
+}

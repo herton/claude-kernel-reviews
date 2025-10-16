@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(scripts/checkpatch.pl:*)",
+      "Bash(git log:*)",
+      "Bash(git show:*)",
+      "Bash(cat:*)",
+      "Bash(git grep:*)",
+      "mcp__semcode__diff_functions",
+      "mcp__semcode__find_function",
+      "mcp__semcode__find_callers",
+      "Read(//home/jlelli/Work/kernel/review-prompts/**)",
+      "mcp__semcode__find_type",
+      "mcp__semcode__grep_functions",
+      "Bash(git checkout:*)",
+      "mcp__semcode__find_callchain",
+      "Bash(semcode-index:*)",
+      "Bash(/home/jlelli/Work/kernel/semcode/target/release/semcode find-type sched_change_ctx --database ./.semcode.db)",
+      "Bash(b4 shazam:*)",
+      "Bash(sed:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
