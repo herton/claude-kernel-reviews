@@ -51,9 +51,15 @@ Track a new patch series for ongoing monitoring.
      }
    }
    ```
-9. **Generate initial summary**: Create comprehensive summary using the same process as `/summarize`
+9. **Index code for analysis**: Run `semcode-index -s .` to enable semantic code analysis
+10. **Generate initial summary**: Create comprehensive summary using the same process as `/summarize`
+   - Use semcode MCP tools for deep technical analysis:
+     - `diff_functions`: Extract changed functions from patches
+     - `find_function/find_type`: Get full context for modified code
+     - `find_callchain`: Understand call relationships and impact
+     - `grep_functions`: Search for patterns and related code
    - Save as `<date>-summary.md`
-10. **Update index**: Add entry to `.claude/tracked-series/index.md`
+11. **Update index**: Add entry to `.claude/tracked-series/index.md`
 
 ## Output
 

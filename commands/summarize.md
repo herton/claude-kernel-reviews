@@ -5,9 +5,18 @@ Summarize discussions for patch series with message-id: **$1**
 ## Process
 
 1. **Fetch Discussions**: Use `b4 mbox $1` to retrieve the complete thread
-2. **Analyze Thread**: Review all replies to cover letter and individual patches
-3. **Extract Technical Context**: Read cover letter to understand what problem the series addresses and what solution it proposes
-4. **Summarize**: Provide comprehensive structured summary
+2. **Index code for analysis**: Run `semcode-index -s .` to enable semantic code analysis
+3. **Analyze Thread**: Review all replies to cover letter and individual patches
+4. **Extract Technical Context**:
+   - Read cover letter to understand problem and proposed solution
+   - Use semcode MCP tools for deep technical understanding:
+     - `diff_functions`: Extract changed functions from patches
+     - `find_function/find_type`: Get full definitions and context
+     - `find_callchain`: Trace call relationships (2 levels up, 3 levels down)
+     - `find_callers/find_calls`: Understand impact on existing code
+     - `grep_functions`: Search for related patterns and usage
+5. **Synthesize findings**: Combine mailing list discussion with code analysis
+6. **Summarize**: Provide comprehensive structured summary with technical depth
 
 ## Required Summary Structure
 
@@ -18,13 +27,21 @@ Summarize discussions for patch series with message-id: **$1**
 ### 2. What the Series Proposes to Implement
 **This section is critical - provide substantial technical detail:**
 
+**IMPORTANT**: Use semcode MCP tools to deeply analyze the implementation:
+- Trace call chains to understand how changes integrate with existing code
+- Examine modified functions' full context, not just diff hunks
+- Identify what existing patterns/conventions are being followed or violated
+- Find related code that might be affected by changes
+
 - **Problem Being Addressed**: Explain the current issue/limitation/bug
   - Provide concrete examples or scenarios
   - Explain why current behavior is problematic
+  - Use `find_function` to show current implementation
 
 - **Proposed Solution**: Describe the approach taken
   - Core mechanisms and algorithms
   - Key data structures or changes
+  - Use `find_callchain` to show integration points and call flow
 
 - **Implementation Components**: Break down the patch series
   - Group patches by logical functionality
