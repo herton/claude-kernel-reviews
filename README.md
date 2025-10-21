@@ -1,10 +1,10 @@
 # Claude Code Linux Kernel Review Workflow
 
-This repository contains a workflow configuration for [Claude Code](https://claude.com/code) to assist with Linux kernel patch reviews. It provides commands, prompts, and settings to streamline the kernel development and review process.
+This repository contains a Claude Code plugin for Linux kernel patch reviews. It provides commands, prompts, and settings to streamline the kernel development and review process.
 
 ## Overview
 
-The workflow includes:
+The plugin includes:
 
 - **Custom slash commands** for common kernel review tasks (review, track, status, summarize, update)
 - **Project instructions** (CLAUDE.md) with kernel-specific guidance for Claude
@@ -13,22 +13,22 @@ The workflow includes:
 
 ## Prerequisites
 
-Before using this workflow, you need to install the following tools:
+Before using this plugin, you need to install the following tools:
 
 ### 1. review-prompts
 
 Provides structured prompts for conducting thorough kernel patch reviews.
 
 ```bash
-git clone https://github.com/masoncl/review-prompts.git
+git clone https://github.com/masoncl/review-prompts.git ~/Work/kernel/review-prompts
 ```
 
-By default, the workflow expects review prompts at:
+The workflow expects review prompts at:
 ```
 ~/Work/kernel/review-prompts/review-core.md
 ```
 
-If you install it elsewhere, update the path in `CLAUDE.md`.
+If you install it elsewhere, you'll need to update the path in commands or create a symlink.
 
 ### 2. semcode
 
@@ -38,71 +38,98 @@ A semantic code indexing tool from Meta that enables better code navigation and 
 git clone https://github.com/facebookexperimental/semcode.git
 cd semcode
 # Follow installation instructions in the semcode repository
+cargo build --release
+
+# Add to PATH
+sudo ln -s $(pwd)/target/release/semcode-index /usr/local/bin/
+sudo ln -s $(pwd)/target/release/semcode-mcp /usr/local/bin/
 ```
 
-Make sure `semcode-index` is available in your PATH.
+Make sure both `semcode-index` and `semcode-mcp` are available in your PATH.
+
+### 3. b4
+
+Tool for working with patches from mailing lists.
+
+```bash
+pip install b4
+```
 
 ## Installation
 
-To use this workflow with your Linux kernel repository:
+### Option 1: Install from GitHub (Recommended for Teams)
 
-### 1. Clone this repository
+1. **Add the marketplace** (one-time setup):
+   ```
+   /plugin marketplace add jlelli/claude-kernel-reviews
+   ```
 
-```bash
-git clone https://github.com/jlelli/claude-kernel-reviews.git
-```
+2. **Install the plugin**:
+   ```
+   /plugin install kernel-review-workflow
+   ```
 
-### 2. Navigate to your kernel repository
+3. **Set up CLAUDE.md** in your kernel repository:
+   ```bash
+   cd /path/to/your/linux/kernel
+   ln -s ~/.claude/plugins/kernel-review-workflow/CLAUDE.md .
+   ```
 
-```bash
-cd /path/to/your/linux/kernel
-```
+4. **Add to .gitignore**:
+   Add `/CLAUDE.md` to your kernel repository's `.git/info/exclude`
 
-### 3. Create the .claude directory
+### Option 2: Install from Local Clone (Development)
 
-```bash
-mkdir -p .claude
-```
+1. **Clone this repository**:
+   ```bash
+   git clone https://github.com/jlelli/claude-kernel-reviews.git
+   ```
 
-### 4. Create symlinks
+2. **Add as local marketplace**:
+   ```
+   /plugin marketplace add /path/to/claude-kernel-reviews
+   ```
 
-Symlink the workflow files into your kernel repository:
+3. **Install the plugin**:
+   ```
+   /plugin install kernel-review-workflow
+   ```
 
-```bash
-# Symlink CLAUDE.md to the root of your kernel tree
-ln -s /path/to/claude-kernel-reviews/CLAUDE.md .
+4. **Set up CLAUDE.md** in your kernel repository:
+   ```bash
+   cd /path/to/your/linux/kernel
+   ln -s /path/to/claude-kernel-reviews/CLAUDE.md .
+   ```
 
-# Symlink commands directory
-ln -s /path/to/claude-kernel-reviews/commands .claude/commands
+### Initial Setup
 
-# Symlink configuration files
-ln -s /path/to/claude-kernel-reviews/mcp-config.json .claude/mcp-config.json
-ln -s /path/to/claude-kernel-reviews/settings.local.json .claude/settings.local.json
+After installing the plugin:
 
-# Symlink tracked-series directory
-ln -s /path/to/claude-kernel-reviews/tracked-series .claude/tracked-series
-```
+1. **Create the tracked-series directory** in your kernel repo:
+   ```bash
+   cd /path/to/your/linux/kernel
+   mkdir -p .claude/tracked-series
+   ```
 
-### 5. Verify installation
+2. **Set up CLAUDE.md** (optional but recommended):
 
-Check that symlinks are created correctly:
+   The `CLAUDE.md` file provides kernel-specific instructions to Claude about:
+   - Build system commands and targets
+   - Kernel architecture and subsystems
+   - Coding standards and commit format
+   - Development tools and scripts
 
-```bash
-ls -la .claude/
-ls -la CLAUDE.md
-```
+   Symlink it to your kernel repository root:
+   ```bash
+   ln -s ~/.claude/plugins/kernel-review-workflow/CLAUDE.md .
+   ```
 
-### 6. Add to .gitignore
+   Then add it to `.git/info/exclude` to keep it out of commits:
+   ```bash
+   echo "/CLAUDE.md" >> .git/info/exclude
+   ```
 
-Add the following to your kernel repository's `.git/info/exclude` (or `.gitignore`):
-
-```
-# Claude Code workflow
-/.claude/
-/CLAUDE.md
-```
-
-This prevents the workflow files from being committed to your kernel repository.
+The plugin will manage the tracked-series directory structure automatically.
 
 ## Usage
 
@@ -144,16 +171,36 @@ Once installed, you can use Claude Code in your kernel repository with the custo
 
 ### Review Prompts Location
 
-The default location for review prompts is specified in `CLAUDE.md`:
+The default location for review prompts is specified in the `/review` command:
 ```
-/home/jlelli/Work/kernel/review-prompts/review-core.md
+~/Work/kernel/review-prompts/review-core.md
 ```
 
-Update this path if you've installed review-prompts elsewhere.
+If you've installed review-prompts elsewhere, you can either:
+- Create a symlink: `ln -s /your/path/review-prompts ~/Work/kernel/review-prompts`
+- Update the path in `commands/review.md` after installation
 
 ### MCP Configuration
 
-The `mcp-config.json` file configures the semcode MCP server.
+The `.mcp.json` file configures the semcode MCP server. This is automatically loaded when the plugin is installed.
+
+### Settings (Optional)
+
+You can copy `settings.local.json.example` to your kernel repository's `.claude/settings.local.json` to pre-approve common commands and reduce permission prompts:
+
+```bash
+cd /path/to/your/linux/kernel
+cp ~/.claude/plugins/kernel-review-workflow/settings.local.json.example .claude/settings.local.json
+```
+
+This pre-approves common operations like:
+- Git commands (log, show, checkout, grep)
+- checkpatch.pl execution
+- b4 commands
+- semcode MCP tools
+- Reading review prompts and tracked series
+
+Adjust the paths if your setup differs.
 
 ## Notes
 

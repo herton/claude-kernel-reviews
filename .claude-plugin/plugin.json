@@ -1,0 +1,8 @@
+{
+  "name": "kernel-review-workflow",
+  "description": "Linux kernel patch review workflow with slash commands for review, tracking, and analysis. Includes b4 integration, semcode indexing, and structured review prompts.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Juri Lelli"
+  }
+}

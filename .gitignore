@@ -1,0 +1,8 @@
+# User-specific tracked series data
+tracked-series/*/
+!tracked-series/cache-aware-scheduling/
+!tracked-series/proxy-exec-donor-migration/
+
+# Keep structure files
+!tracked-series/*.md
+!tracked-series/*.sh

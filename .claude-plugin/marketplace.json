@@ -1,0 +1,19 @@
+{
+  "name": "kernel-review-workflow",
+  "owner": {
+    "name": "Juri Lelli",
+    "email": "juri.lelli@redhat.com"
+  },
+  "metadata": {
+    "description": "Linux kernel patch review workflow for Claude Code",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "kernel-review-workflow",
+      "description": "Workflow for reviewing Linux kernel patches with slash commands for review, tracking, status, and summarization. Includes b4 integration and semcode support.",
+      "source": "./",
+      "strict": false
+    }
+  ]
+}
