@@ -72,7 +72,7 @@ pip install b4
 3. **Set up CLAUDE.md** in your kernel repository:
    ```bash
    cd /path/to/your/linux/kernel
-   ln -s ~/.claude/plugins/kernel-review-workflow/CLAUDE.md .
+   ln -s ~/.claude/plugins/marketplaces/kernel-review-workflow/CLAUDE.md .
    ```
 
 4. **Add to .gitignore**:
