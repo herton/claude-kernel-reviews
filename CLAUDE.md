@@ -4,7 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-This is the Linux kernel source tree (version 6.17). The kernel uses the Kbuild system for building and follows strict coding and submission standards documented in `Documentation/process/`.
+This is guidance for working with Linux kernel source trees. The kernel uses the Kbuild system for building and follows strict coding and submission standards documented in `Documentation/process/`.
+
+To determine the kernel version, check the top-level Makefile for VERSION, PATCHLEVEL, SUBLEVEL, and EXTRAVERSION variables, or run `make kernelversion`.
 
 ## Essential Build Commands
 
