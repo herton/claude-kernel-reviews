@@ -6,7 +6,7 @@ Review patch series with message-id: **$1**
 
 1. **Fetch & Apply**: Use `b4 shazam -l $1` to fetch and apply the series
 2. **Index Code**: Run `semcode-index -s .` for semantic code analysis
-3. **Review**: Execute comprehensive review using `/home/jlelli/Work/kernel/review-prompts/review-core.md`
+3. **Review**: Execute comprehensive review using `~/Work/kernel/review-prompts/review-core.md`
    - General series review
    - Patch-by-patch analysis
    - Pattern-based regression checking (29 technical patterns)

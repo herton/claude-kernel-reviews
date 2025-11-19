@@ -144,8 +144,8 @@ When given a unique message-id (e.g., `review 20250820010415.699353-1-user@domai
 4. Review the applied changes
 
 ### Review with prompts and semcode
-Use prompt /home/jlelli/Work/kernel/review-prompts/review-core.md for
-implementing the review process. Do a general and a patch by patch thorough
+Use prompt ~/Work/kernel/review-prompts/review-core.md for implementing
+the review process. Do a general and a patch by patch thorough
 review and provide both a general summary and patch by patch
 comments/suggestions in a single document at the end.
 Index code with 'semcode-index -s .' before starting the review.
